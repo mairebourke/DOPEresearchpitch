@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translational Simulation Project Pitch: DOPE Checklist</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Palette Name: Clinical Precision -->
+    <!-- Primary: Slate 900 (#0f172a); Secondary: Blue 600 (#2563eb); Accent: Red 500 (#ef4444) -->
+
+    <style>
+        /* Chart Container Styling Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px; 
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px; 
+            max-height: 400px;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 280px;
+            }
+        }
+
+        /* Styles for the Methodology Flow (HTML/CSS Diagram) */
+        .flow-step {
+            @apply flex flex-col items-center text-center p-4;
+        }
+        .flow-connector {
+            @apply w-full h-1 bg-blue-300;
+        }
+        .flow-circle {
+            @apply w-12 h-12 flex items-center justify-center rounded-full text-white font-bold text-xl mb-2;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <!-- HEADER: PROJECT PITCH -->
+    <header class="bg-slate-900 text-white py-12 px-4 shadow-xl">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-2 tracking-tight">
+                IMMEDIATE DOPE CHECKLIST: DEPLOYMENT PROPOSAL
+            </h1>
+            <p class="text-lg md:text-xl font-light text-slate-300 max-w-4xl mx-auto">
+                A Translational Simulation Approach to Mitigate Post-Intubation Hypoxia Risk
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- SECTION 1: PROBLEM & SOLUTION -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            
+            <!-- Problem Statement -->
+            <div class="md:col-span-1 bg-white p-6 rounded-xl shadow-lg border-l-4 border-red-500 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-red-600 mb-3">The Problem: High-Risk Variability</h2>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        Post-intubation desaturation (SpO₂ &lt; 85%) is a frequent, life-threatening complication. Current practice often relies on memory, causing delays in identifying causes (Mucus Plug, Displacement, etc.).
+                    </p>
+                </div>
+                <div class="mt-4">
+                    <span class="text-3xl font-extrabold text-slate-900">
+                        85.7%
+                    </span>
+                    <p class="text-xs text-slate-600 mt-1">
+                        Median Adherence with Checklists (vs. 38.8% without)
+                    </p>
+                    <p class="text-xs text-slate-500 italic mt-1">Source: Dryver et al., BMJ Quality & Safety [1]</p>
+                </div>
+            </div>
+
+            <!-- Solution -->
+            <div class="md:col-span-2 bg-slate-100 p-6 rounded-xl shadow-lg border-t-4 border-blue-600">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">The Solution: The Immediate DOPE Checklist</h2>
+                <p class="text-base text-slate-700 mb-6">
+                    We are deploying a standardized 5-step cognitive aid to reduce cognitive load and ensure systematic problem-solving (D-Displacement, O-Obstruction, P-Pneumothorax, E-Equipment), incorporating <strong>flexible bronchoscopy for definitive position and patency confirmation</strong> when hypoxia occurs.
+                </p>
+                
+                <div class="chart-container mx-auto">
+                    <canvas id="adherenceChart"></canvas>
+                </div>
+                <p class="text-xs text-slate-600 mt-2 text-center font-semibold">
+                    Hypothesis (H1): Checklists drive a significant decrease in Time-to-Effective-Intervention.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE 6-MONTH METHODOLOGY -->
+        <section class="bg-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-3xl font-extrabold text-slate-900 text-center mb-10">
+                Project Methodology: 6-Month Multi-Stage Timeline
+            </h2>
+            
+            <!-- Flow Diagram: 3 Stages -->
+            <div class="grid grid-cols-3 gap-0 items-start">
+                
+                <!-- STAGE 1: BASELINE (2 MONTHS) -->
+                <div class="flow-step">
+                    <div class="flow-circle bg-red-500">1</div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-900">Stage 1: Baseline (2 M)</h3>
+                    <p class="text-sm text-slate-600">4 Unannounced, high-fidelity simulation scenarios (Mucus Plug, Pneumothorax, Displacement, Equipment Failure).</p>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">MEASURE: Time-to-Resolution.</p>
+                </div>
+                
+                <!-- Connector 1 -->
+                <div class="flow-connector absolute top-1/2 left-[16.6%] w-[33.3%] transform -translate-y-1/2"></div>
+
+                <!-- STAGE 2: INTERVENTION (2 MONTHS) -->
+                <div class="flow-step">
+                    <div class="flow-circle bg-blue-600">2</div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-900">Stage 2: Intervention (2 M)</h3>
+                    <p class="text-sm text-slate-600">Daily <strong>in-situ micro-simulation</strong> sessions (5-10 min) over 3 weeks, focusing on protocol sequence.</p>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">DELIVERABLE: Training & Checklist Integration.</p>
+                </div>
+                
+                <!-- Connector 2 -->
+                <div class="flow-connector absolute top-1/2 left-[50%] w-[33.3%] transform -translate-y-1/2"></div>
+
+                <!-- STAGE 3: ANALYSIS (2 MONTHS) -->
+                <div class="flow-step">
+                    <div class="flow-circle bg-emerald-600">3</div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-900">Stage 3: Analysis (2 M)</h3>
+                    <p class="text-sm text-slate-600">Rerun the 4 original scenarios. Collect post-test surveys, analyze data, and prepare final manuscript.</p>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">OUTCOME: Final V2.0 Checklist & Validation Data.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION 3: KEY METRICS & IMPACT -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Evidence Chart -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 text-center">
+                    Evidence: Simulated Crisis Performance
+                </h3>
+                <div class="chart-container">
+                    <canvas id="dryverChart"></canvas>
+                </div>
+                <p class="text-xs text-slate-600 mt-4 text-center">
+                    Dryver et al. demonstrated that cognitive aids drastically increase intervention completion rates. Our project anticipates similar performance translation.
+                </p>
+            </div>
+
+            <!-- Call to Action / Outcomes -->
+            <div class="bg-slate-900 text-white p-8 rounded-xl shadow-lg flex flex-col justify-center">
+                <h3 class="text-2xl font-extrabold text-blue-400 mb-4">Project Outcomes & Impact</h3>
+                <ul class="space-y-4 text-slate-200">
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 mr-3 text-xl">&check;</span>
+                        <p><strong>Clinical High Reliability:</strong> Deploy a high-fidelity, peer-validated protocol for managing life-threatening airway crises.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 mr-3 text-xl">&check;</span>
+                        <p><strong>System Identification:</strong> Use in-situ simulation to identify latent safety threats in our equipment and environment.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-emerald-400 mr-3 text-xl">&check;</span>
+                        <p><strong>Academic Contribution:</strong> Generate quantifiable data (H1) suitable for presentation at conferences and submission to journals.</p>
+                    </li>
+                </ul>
+                <div class="mt-6 pt-4 border-t border-slate-700">
+                    <p class="text-lg font-bold text-red-500">
+                        Goal: Minimize delay. Maximize patient safety.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 1. Label Wrapping Logic (Mandatory) ---
+        function wrapLabel(label, maxChar = 16) {
+            if (typeof label !== 'string' || label.length <= maxChar) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxChar) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- 2. Tooltip Configuration (Mandatory) ---
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Hypothesized Time Reduction (Bar) ---
+        const ctxAdherence = document.getElementById('adherenceChart').getContext('2d');
+        const labelsAdherence = ['Baseline Average', 'Post-Checklist Target'];
+        const wrappedLabelsAdherence = labelsAdherence.map(l => wrapLabel(l));
+
+        new Chart(ctxAdherence, {
+            type: 'bar',
+            data: {
+                labels: wrappedLabelsAdherence,
+                datasets: [{
+                    label: 'Time to Effective Intervention (Sec)',
+                    data: [180, 75], 
+                    backgroundColor: [
+                        '#94A3B8', // Slate (Baseline)
+                        '#2563EB'  // Blue (Target)
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Median Time (Seconds)' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions,
+                    title: {
+                        display: true,
+                        text: 'Hypothesized Time-to-Intervention Reduction'
+                    }
+                }
+            }
+        });
+        
+        // --- CHART 2: Dryver et al. Evidence (Donut) ---
+        const ctxDryver = document.getElementById('dryverChart').getContext('2d');
+        const labelsDryver = ['Checklist Use', 'No Checklist Access'];
+        const wrappedLabelsDryver = labelsDryver.map(l => wrapLabel(l));
+
+        new Chart(ctxDryver, {
+            type: 'doughnut',
+            data: {
+                labels: wrappedLabelsDryver,
+                datasets: [{
+                    data: [85.7, 38.8], 
+                    backgroundColor: [
+                        '#10B981', // Emerald (High Performance)
+                        '#EF4444'  // Red (Lower Performance)
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 12,
+                            font: { size: 11 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: commonTooltipOptions.callbacks.title,
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== undefined) {
+                                    label += context.parsed.toFixed(1) + '% Adherence';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
